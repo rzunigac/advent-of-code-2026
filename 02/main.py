@@ -48,7 +48,7 @@ def rearrange_program(program, initial_waypoint='r'):
     return new_program
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(prog='day 1')
+    parser = argparse.ArgumentParser(prog='day 2')
     parser.add_argument('-f', '--file', required=True)
 
     args = parser.parse_args()
