@@ -1,7 +1,7 @@
 import unittest
 from squares import *
 
-from main import string_to_grid, has_square, count_squares
+from main import string_to_grid, has_square, has_rotated_square, count_squares
 
 class TestMyMethods(unittest.TestCase):
 
@@ -44,7 +44,7 @@ class TestMyMethods(unittest.TestCase):
         self.assertEqual( has_square(grid, (0,0), 5), True)
 
         grid = string_to_grid(MAP2_1SQ)
-        self.assertEqual( has_square(grid, (0,1), 4), True)
+        self.assertEqual( has_square(grid, (1,0), 4), True)
 
     def test_search_maps_with_1_square(self):
         grid = string_to_grid(MAP1_1SQ)
@@ -79,6 +79,45 @@ class TestMyMethods(unittest.TestCase):
     def test_search_maps_with_30_square(self):
             grid = string_to_grid(MAP1_30SQ)
             self.assertEqual(count_squares(grid), 30)
+
+    def test_is_rotated_square_1(self):
+        grid = string_to_grid(MAP1_1SQ_rotated1)
+        self.assertEqual( has_rotated_square(grid, (0,0), 5, 1), True)
+
+    def test_is_rotated_square_2(self):
+            grid = string_to_grid(MAP1_1SQ_rotated2)
+            self.assertEqual( has_rotated_square(grid, (0,0), 5, 2), True)
+
+    def test_is_rotated_square_3(self):
+            grid = string_to_grid(MAP2_1SQ_rotated4)
+            self.assertEqual( has_rotated_square(grid, (0,0), 7, 4), True)
+
+    def test_is_rotated_square_4(self):
+            grid = string_to_grid(MAP_6SQ_rotated)
+            self.assertEqual( has_rotated_square(grid, (1,0), 4, 1), True)
+            self.assertEqual( has_rotated_square(grid, (3,1), 4, 1), True)
+            self.assertEqual( has_rotated_square(grid, (0,2), 4, 1), True)
+            self.assertEqual( has_rotated_square(grid, (2,3), 4, 1), True)
+
+            self.assertEqual( has_rotated_square(grid, (1,1), 5, 3), True)
+            self.assertEqual( has_rotated_square(grid, (0,0), 7, 2), True)
+    
+            
+
+
+    def test_search_maps_rotated_with_6_squares(self):
+        grid = string_to_grid(MAP_6SQ_rotated)
+        self.assertEqual(count_squares(grid, count_rotated=True), 6)
+
+    def test_search_maps_rotated_with_5_squares(self):
+        grid = string_to_grid(MAP_5SQ_rotated)
+        self.assertEqual(count_squares(grid, count_rotated=True), 5)
+
+    def test_search_maps_rotated_with_5_squares(self):
+        grid = string_to_grid(MAP_196SQ_rotated)
+        self.assertEqual(count_squares(grid, count_rotated=True), 196)
+
+    
 
 if __name__ == '__main__':
     unittest.main()
